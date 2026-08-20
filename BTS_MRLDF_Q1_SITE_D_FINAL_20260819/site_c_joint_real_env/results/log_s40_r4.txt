@@ -1,0 +1,6 @@
+SEV=40 REP=4 mrldf_l2 err=47.395 t=25.64s
+SEV=40 REP=4 l2 err=85.575 t=0.10s
+SEV=40 REP=4 huber err=84.667 t=0.46s
+SEV=40 REP=4 softl1 err=84.662 t=0.50s
+SEV=40 REP=4 cauchy err=58.085 t=0.47s
+SEV=40 REP=4 smr err=85.481 t=0.51s

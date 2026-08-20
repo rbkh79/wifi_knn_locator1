@@ -1,0 +1,6 @@
+nlos_pool_fraction_included_pct,method,error_m,uses_RSRP
+0,sector_ID_only,16.37391709373752,False
+25,sector_ID_only,16.37391709373752,False
+50,sector_ID_only,16.37391709373752,False
+75,sector_ID_only,16.37391709373752,False
+100,sector_ID_only,16.37391709373752,False

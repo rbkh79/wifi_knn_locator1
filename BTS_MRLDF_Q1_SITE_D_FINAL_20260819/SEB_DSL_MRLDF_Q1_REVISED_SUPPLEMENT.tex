@@ -1,0 +1,574 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs,array,url,microtype,float}
+\graphicspath{{figures/}}
+\newcommand{\method}{SEB-DSL}
+\begin{document}
+\title{Supplementary Material: Outlier-Resilient LTE Base-Station Localization with Geometry-Conditioned MR-LDF}
+\author{Fatemeh Abbasi, Reza Bahremand Kheirabadi, and Hadi Sadoghi Yazdi}
+\maketitle
+
+\section{Purpose and Reproducibility Scope}
+This supplement records the numerical tables and implementation mapping associated with the \method{} + MR-LDF-$\ell_2$ manuscript. The MR-LDF-$\ell_2$ sector-estimator experiment was executed over all 200 raw-row contamination realizations. The package contains the two 100-run chunks, their concatenated 200-run table, the clean run, condition summaries, and paired comparisons. The method retains all physically valid RSRP observations; platform sentinel values are treated as invalid measurements, not as statistical outliers.
+
+\section{Final MR-LDF-$\ell_2$ Configuration}
+At each geometry-admissible candidate BTS coordinate, sector $s$ is fitted by
+\begin{equation}
+\widehat{\theta}_s=\arg\min_{\theta_s}
+\operatorname{median}_{i\in s}|x_i^T\theta_s-r_i|
++0.001\|\theta_s-(-80,2)^T\|_2^2,
+\end{equation}
+where $\theta_s=(P_{100,s},n_s)^T$, $P_{100}\in[-240,-30]$ dBm, and $n\in[1,6]$. Candidate basins are ranked lexicographically by path-loss-exponent boundary hits and the sum of sector median absolute residuals. Differential refinement is restricted to a 37.5-m trust region.
+
+For even sample counts, the objective uses the lower empirical median, matching the companion median-regularized formulation. The production solver is box-constrained Powell optimization from four deterministic starts: the prior, a clipped least-squares fit, $(\operatorname{median}(r_i),2)^T$, and $(-70,3)^T$. The maximum iteration count is 100 with $x$-tolerance $10^{-5}$ and objective tolerance $10^{-7}$. The boundary-hit tolerance is $10^{-4}$. The receiver-reference bounding box is expanded by 50 m and sampled at 75-m spacing; raw Site B contains 81 coarse candidates, three of which survive the $\gamma=0.03$ E-optimal gate. Nelder--Mead refinement uses at most 70 iterations/120 evaluations with coordinate tolerance 0.25 m and objective tolerance $10^{-5}$ while enforcing the 37.5-m trust box by a deterministic penalty.
+
+On clean raw Site B, the final coordinate has 10.88 m nominal post-hoc error. Refitting the propagation model at this coordinate gives
+\begin{align}
+(P_{100,2},n_2)&=(-73.042,1.151),\\
+(P_{100,3},n_3)&=(-64.887,2.527).
+\end{align}
+
+\section{Primary 200-Realization Raw-Row Audit}
+The paired design contains five morphologies, four severities (10, 20, 30, and 40\%), and ten repetitions per cell. The same corrupted raw datasets are supplied to every compared method.
+
+\begin{table}[t]
+\centering
+\caption{Primary raw-row contamination audit.}
+\label{tab:supp-main}
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Method & Median (m) & Mean (m) & P90 (m) & Ret@50 (\%)\\
+\midrule
+\textbf{SEB + MR-LDF-$\ell_2$} & \textbf{15.56} & \textbf{30.57} & \textbf{32.57} & \textbf{96.5}\\
+MS20-L2 & 104.40 & 153.36 & 374.75 & 21.5\\
+MS20-Huber & 104.14 & 169.63 & 422.46 & 15.5\\
+MS20-Soft-$\ell_1$ & 103.00 & 169.26 & 427.88 & 17.0\\
+MS20-Cauchy & 106.39 & 170.16 & 426.49 & 19.0\\
+MS20-SMR & 102.30 & 158.82 & 386.24 & 17.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_mrldf_primary200_mean.pdf}
+\caption{Mean BTS error in the matched 200-realization audit.}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_mrldf_primary200_ret50.pdf}
+\caption{Retention within 50 m in the matched 200-realization audit.}
+\end{figure}
+
+
+\section{Assumption-Mismatched Literature Comparator Audit}
+Hu--Leus A-BLUE/LE were implemented as a transparent literature-derived diagnostic. Because their simplest DRSS formulation assumes a common isotropic source model that is not fully compatible with the directional LTE sector structure used here, these numerical values are intentionally excluded from the main-paper comparison table.
+
+\begin{table}[t]
+\centering
+\caption{Adapted Hu--Leus diagnostic on raw Site B. These values are an assumption-mismatch audit, not evidence that the original estimators fail under their native assumptions.}
+\scriptsize
+\begin{tabular}{lr}
+\toprule
+Method & Nominal error (m)\\
+\midrule
+SEB + MR-LDF-$\ell_2$ & 10.88\\
+Hu--Leus A-BLUE, adapted median fusion & 116.49\\
+Hu--Leus LE, adapted median fusion & 127.69\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Morphology-by-Severity Results}
+Table~\ref{tab:conditions} shows the MR-LDF-$\ell_2$ pipeline by contamination cell. All 16 impulsive, mixed, negative-NLOS, and positive-spike cells retain the physical basin in every repetition. Spatial-block NLOS is the dominant weakness.
+
+\begin{table*}[t]
+\centering
+\caption{Final SEB + MR-LDF-$\ell_2$ condition-level results.}
+\label{tab:conditions}
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{10\%} & \multicolumn{2}{c}{20\%} & \multicolumn{2}{c}{30\%} & \multicolumn{2}{c}{40\%}\\
+Morphology & Mean & Ret & Mean & Ret & Mean & Ret & Mean & Ret\\
+\midrule
+Impulsive & 16.36 & 100 & 15.17 & 100 & 21.56 & 100 & 19.38 & 100\\
+Mixed & 15.18 & 100 & 23.93 & 100 & 16.25 & 100 & 16.56 & 100\\
+Negative NLOS & 16.06 & 100 & 17.42 & 100 & 20.13 & 100 & 15.74 & 100\\
+Positive spike & 15.80 & 100 & 20.04 & 100 & 24.01 & 100 & 18.01 & 100\\
+Spatial-block NLOS & 7.08 & 100 & 85.49 & 80 & 11.76 & 100 & 215.41 & 50\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Paired Bootstrap Comparisons}
+Stratified bootstrapping resamples paired realizations within each of the 20 morphology-by-severity cells. Error gain is baseline minus MR-LDF-$\ell_2$; retention gain is MR-LDF-$\ell_2$ minus baseline. These intervals quantify Monte-Carlo uncertainty on the Site-B development data, not cross-site generalization.
+
+\begin{table*}[t]
+\centering
+\caption{Paired raw-row uncertainty for the principal strong-search comparisons.}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Comparator & Error gain & CI low & CI high & Ret. gain & CI low & CI high\\
+ & (m) & (m) & (m) & (pp) & (pp) & (pp)\\
+\midrule
+MS20-L2 & 122.79 & 104.18 & 141.87 & 75.0 & 69.5 & 80.5\\
+MS20-Huber & 139.06 & 117.85 & 161.24 & 81.0 & 76.0 & 86.0\\
+MS20-Soft-$\ell_1$ & 138.69 & 116.65 & 161.60 & 79.5 & 74.0 & 84.5\\
+MS20-Cauchy & 139.60 & 118.12 & 162.09 & 77.5 & 72.0 & 83.0\\
+MS20-SMR & 128.25 & 107.84 & 149.13 & 79.5 & 74.0 & 85.0\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The final method has lower condition-mean error in 18/20 cells versus MS20-L2 and 19/20 versus each robust strong-search baseline. It has higher Retention@50 in all 20 condition cells against every strong-search comparator.
+
+\section{Raw-Row Architecture-Controlled Fairness Audit}
+The decisive equal-information-budget comparison uses the same 738 raw rows and the same 200 corruption realizations as the primary table. Every estimator receives the same GT-free support rule, E-optimal geometry gate, candidate grid, $(B,M)$ ranking, and bounded differential refinement. Only the two-parameter sector estimator changes.
+
+\begin{table}[t]
+\centering
+\caption{Raw-row equal-information-budget audit, 200 paired trials.}
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Sector estimator & Median & Mean & P90 & Ret@50\\
+\midrule
+\textbf{MR-LDF-$\ell_2$} & \textbf{15.56} & \textbf{30.57} & \textbf{32.57} & \textbf{96.5}\\
+Cauchy & 16.58 & 42.22 & 36.78 & 93.5\\
+Huber & 16.58 & 42.34 & 36.78 & 93.5\\
+L2 & 16.58 & 42.39 & 36.78 & 93.5\\
+Soft-$\ell_1$ & 16.58 & 42.39 & 36.78 & 93.5\\
+SMR & 16.58 & 42.39 & 36.78 & 93.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against Cauchy, Huber, L2, soft-$\ell_1$, and SMR inside the same SEB architecture, the paired mean-error reductions are 11.66, 11.77, 11.82, 11.82, and 11.82 m. Their stratified 95\% interval lower endpoints are 3.90, 3.93, 3.97, 3.97, and 3.96 m, respectively. Retention increases by 3.0 percentage points for every comparison, with approximate 95\% intervals of 1--5 percentage points. In each comparison 192/200 coordinates are exact ties. The eight coordinate-disagreement trials are all spatial-block NLOS (two at 20\%, two at 30\%, and four at 40\%). On tied trials the mean gain is exactly 0 m; on the eight disagreements it is 291.41--295.52 m, so the entire overall mean-error improvement comes from difficult tail cases.
+
+
+\begin{table}[t]
+\centering
+\caption{Mechanism behind the near-identical Site-B equal-information means.}
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Comparator & Exact ties & Disagree & Gain on ties & Gain on disagree\\
+ & /200 & /200 & (m) & (m)\\
+\midrule
+Cauchy & 192 & 8 & 0.00 & 291.41\\
+Huber & 192 & 8 & 0.00 & 294.27\\
+L2 & 192 & 8 & 0.00 & 295.52\\
+Soft-$\ell_1$ & 192 & 8 & 0.00 & 295.52\\
+SMR & 192 & 8 & 0.00 & 295.52\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_raw200_equal_information_mean.pdf}
+\caption{Mean error when only the sector estimator is changed inside the same raw-row SEB pipeline.}
+\end{figure}
+
+\subsection{Supporting 600-realization canonical audit}
+The earlier canonical 10-m representation contains a larger 600-realization architecture-controlled panel. It reaches the same high-level conclusion: once the same sector-evidence architecture is supplied to conventional losses, their performance is tightly grouped (mean approximately 34--36 m and Retention@50 approximately 93.7--94.2\%). This supporting result is retained for mechanism replication but is no longer the primary fairness evidence because the raw-row 200 audit above is representation-matched to the headline experiment.
+
+\subsection{MR-LDF parameter-norm check}
+MR-LDF-$\ell_1$ gives 15.56 m median, 30.60 m mean, 32.57 m P90, and 96.5\% Retention@50 in the same 200-run audit. The near equality with MR-LDF-$\ell_2$ indicates that the additional gain is associated with the median-regularized sector criterion rather than a narrow choice of parameter norm.
+
+\section{Spatial-Block NLOS Mechanism Audit}
+The exact corruption masks are reconstructed for all 40 spatial-block trials. Geometry leverage is evaluated from the differential distance-ratio Jacobian at the saved clean MR-LDF coordinate, never from BTS GT. For every trial we also compare the clean coarse basin's sector MedAE with the best remote admissible basin.
+
+\begin{table}[t]
+\centering
+\caption{Spatial-block success/failure mechanism.}
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Outcome & Trials & Pair touch & Leverage & Diff. shift & Remote$-$clean & Switch\\
+ & & (\%) & (\%) & (dB) & (dB) & (\%)\\
+\midrule
+Retained & 33 & 26.9 & 21.1 & 2.50 & +8.28 & 0\\
+Failed & 7 & 50.6 & 99.999 & 7.63 & -0.79 & 100\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The non-monotone severity pattern is therefore not a simple percentage effect. All seven failures are basin switches in which the coherent block causes a remote candidate to obtain slightly lower median sector evidence. None of the 33 retained trials switches the coarse basin. Block placement, reuse in differential pairs, geometric leverage, and realized attenuation jointly determine the failure.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_spatial_block_score_margin.pdf}
+\caption{Spatial-block coordinate error versus best-remote minus clean-basin sector MedAE.}
+\end{figure}
+
+\section{Sensitivity Audits Using Existing Data}
+No additional measurements are required for these checks. A fixed 20-condition diagnostic panel (five morphologies, four severities, replicate 0) was used for $\lambda_{\rm MR}$ and prior sensitivity; clean raw Site B was used for geometry-threshold and trust-radius checks. The nine regularizer/prior settings preserve 95\% Retention@50, with mean error 34.68--36.70 m. Fixed-phase search margins 25/50/75 m are identical, and train-support thresholds 4--10 always select 60 m. Grid spacing is the exception: 50/75/100 m gives 70/95/35\% retention, so it is explicitly treated as a material development discretization constant rather than claimed insensitive.
+
+\begin{table}[t]
+\centering
+\caption{One-factor sensitivity without new data.}
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Setting family & Clean error range & 20-cond. mean range & Ret@50 range\\
+\midrule
+$\lambda_{\rm MR}=\{.0005,.001,.002\}$ & 10.88--10.88 & 36.70--36.70 & 95--95\\
+$P_{100}^{\rm prior}=\{-85,-80,-75\}$ & 10.88--10.88 & 34.68--36.70 & 95--95\\
+$n^{\rm prior}=\{1.5,2,2.5\}$ & 10.88--10.88 & 36.70--36.70 & 95--95\\
+$\gamma=\{.01,.03,.10\}$ & 10.88--10.88 & -- & --\\
+$R_t=\{25,37.5,50\}$ m & 10.87--10.96 & -- & --\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The corresponding raw CSV files are included in the package. At $\gamma=0.01,0.03,0.10$, 5, 3, and 3 candidates survive the geometry gate, respectively. These diagnostics are not used to choose a better post-hoc setting; they test whether the reported coordinate is tied to a narrow scalar choice.
+
+\subsection{Candidate-grid extent and spacing}
+The candidate-grid implementation now fixes lattice phase to the frozen 50-m expansion anchor. Therefore changing only the search extent does not translate the candidate lattice. At 75-m spacing, fixed-phase margins of 25, 50, and 75 m all give the same 10.88-m clean result and the same fixed 20-condition diagnostic: 36.70-m mean error and 95\% Retention@50.
+
+Spacing itself is material:
+\begin{table}[t]
+\centering
+\caption{Grid-spacing diagnostic at fixed 50-m search extent.}
+\scriptsize
+\begin{tabular}{rrrrr}
+\toprule
+Spacing & Clean & Mean & P90 & Ret@50\\
+(m) & (m) & (m) & (m) & (\%)\\
+\midrule
+50 & 10.33 & 52.39 & 57.23 & 70\\
+75 & 10.88 & 36.70 & 33.55 & 95\\
+100 & 55.60 & 73.35 & 97.80 & 35\\
+\bottomrule
+\end{tabular}
+\end{table}
+The 75-m value remains a development-frozen specification, not a post-hoc choice from this diagnostic. The result is reported to make the dependence explicit and to ensure that the same spacing is frozen before the untouched-site campaign.
+
+\section{Urban Site-C Joint Multi-View Field Audit}
+A second urban physical site is evaluated with a joint multi-view model. Four co-sited cell/carrier views contribute 283 raw valid RSRP rows: 41 and 31 rows from MCI eNB 521400/PCI18 on EARFCN 3102 and 3300, and 135 and 76 rows from Irancell eNB 134472/PCI353 on EARFCN 100 and 3048. All methods share the same BTS coordinate, view-specific $(P_{100},n)$, building/alley acquisition offsets, a coarse period offset, GPS-accuracy weights, projected joint-RSS geometry gate, and 100--25--5 m multi-resolution coordinate search. No valid RSRP observation is deleted as an outlier.
+
+\begin{table}[t]
+\centering
+\caption{Site-C raw-field localization.}
+\scriptsize
+\begin{tabular}{lr}
+\toprule
+Estimator & Error (m)\\
+\midrule
+\textbf{MR-LDF-$\ell_2$} & \textbf{32.66}\\
+Soft-$\ell_1$ & 85.92\\
+Cauchy & 86.92\\
+Huber & 86.93\\
+SMR & 91.17\\
+L2 & 92.16\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The empirical negative-deviation pool contains 65 method-independent building/alley deviations computed relative to same-view measurements from another acquisition file within 100 m. The pool has mean $-6.78$ dB, median $-7$ dB, and range $-19$ to $-1$ dB. The frozen stress uses severities 10, 20, 30, and 40\%, ten repetitions per severity, and the same sampled row masks and amplitudes for all estimators. Every realization reruns the full coordinate search and refinement.
+
+\begin{table}[t]
+\centering
+\caption{Site-C 40-realization field-derived negative-deviation stress.}
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Estimator & Median & Mean & P90 & Ret@50\\
+\midrule
+\textbf{MR-LDF-$\ell_2$} & \textbf{60.66} & \textbf{63.26} & \textbf{101.44} & \textbf{37.5}\\
+Cauchy & 82.33 & 86.02 & 120.48 & 0\\
+Huber & 82.63 & 86.44 & 117.03 & 0\\
+Soft-$\ell_1$ & 83.83 & 86.77 & 119.58 & 0\\
+SMR & 84.89 & 89.12 & 120.98 & 0\\
+L2 & 91.81 & 97.41 & 124.95 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Site-C paired mean-error gain, baseline minus MR-LDF-$\ell_2$.}
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Baseline & Gain & 95\% CI & MR lower\\
+\midrule
+L2 & 34.16 & [24.66,44.15] & 32/40\\
+Huber & 23.18 & [13.41,32.79] & 29/40\\
+Soft-$\ell_1$ & 23.51 & [14.35,32.44] & 29/40\\
+Cauchy & 22.76 & [13.32,32.37] & 29/40\\
+SMR & 25.87 & [16.21,35.21] & 29/40\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_sitec_stress_severity.pdf}
+\caption{Site-C mean BTS error versus field-derived replay severity.}
+\end{figure}
+
+The Site-C branch is not called untouched confirmation because the site was inspected during model development. The 40-realization replay was frozen after the branch and deviation-extraction rules were specified. Its role is to provide a paired estimator-level stress with amplitudes grounded in real field deviations.
+
+
+\section{Reference-Location Perturbation and Tail-Stability Audits}
+The nominal BTS references are field references rather than survey-grade coordinates. To quantify whether the estimator ranking depends on a particular point inside the stated 20-m interpretation radius, each reference is shifted deterministically over 289 positions: the center plus radii 5, 10, 15, and 20 m at 5-degree angular increments. Saved trial coordinates are rescored only; the localization algorithms are not refit.
+
+\begin{table}[t]
+\centering
+\caption{Paired-stress ranking under deterministic BTS-reference shifts.}
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Site & Shifts & MR lower mean & Worst margin (m)\\
+\midrule
+A & 289 & 289/289 & 4.83\\
+B & 289 & 289/289 & 10.50\\
+C & 289 & 289/289 & 11.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This analysis does not assert a probability distribution for GT error; it is a deterministic sensitivity envelope over the stated radius. Detailed per-shift files are stored under \path{reviewer_audits/}.
+
+A second diagnostic targets the eight Site-B trials on which MR-LDF and conventional sector estimators choose different coordinates. A $3\times3\times3=27$ combination grid over $\lambda_{\rm MR}\in\{0.0005,0.001,0.002\}$, $P_{100}$ prior $\in\{-85,-80,-75\}$ dBm, and $n$ prior $\in\{1.5,2,2.5\}$ was evaluated on those eight difficult trials. Every setting retains a positive mean-error advantage over the best conventional outcome on the same subset; the minimum advantage is 138.80 m, with median 192.26 m. Because the subset is defined from the primary audit, this check supports mechanism stability only and is not used as a new performance estimate.
+
+\section{AERPAW Geometry-Limit Transfer}
+AERPAW semi-circle LTE measurements contain PCI 1 and PCI 2 observations recorded at nearly the same UAV coordinates. Thus the Site-B distance-ratio feature $-10\log_{10}(d_a/d_b)$ becomes close to zero and supplies weak coordinate leverage. The final robust core is therefore evaluated as a controlled propagation/ranging transfer, not as a full replication of the Site-B differential localizer.
+
+The non-angular MR-LDF-$\ell_2$ model is compared with a sector-aware extension
+\begin{equation}
+r_i=P_{100}-10n\log_{10}(d_i/100)+a\cos\phi_i+b\sin\phi_i+\epsilon_i.
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{AERPAW controlled-slice stress results.}
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Method & RSRP RMSE (dB) & Range MAE (m) & P90 (m)\\
+\midrule
+\textbf{SA-MR-LDF-$\ell_2$} & \textbf{3.48} & \textbf{101.02} & \textbf{131.76}\\
+MR-LDF-$\ell_2$ & 3.97 & 114.10 & 152.48\\
+Cauchy & 4.64 & 150.53 & 205.30\\
+Huber & 5.00 & 182.71 & 271.36\\
+Soft-$\ell_1$ & 5.13 & 203.32 & 347.27\\
+SMR-LDF & 5.33 & 215.57 & 389.68\\
+L2 & 6.27 & 272.20 & 610.18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On clean held-out folds, MR-LDF-$\ell_2$ gives 3.75 dB mean RSRP RMSE and 112.84 m mean range MAE, while SA-MR-LDF-$\ell_2$ gives 3.03 dB and 83.91 m. Under stress, the sector-aware extension wins 20/20 condition cells by RSRP RMSE and 13/20 by range MAE. Its paired mean range-MAE gain over plain MR-LDF-$\ell_2$ is about 13.08 m with a 95\% interval of 6.70--20.13 m.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_aerpaw_mrldf_transfer.pdf}
+\caption{Controlled AERPAW range-MAE transfer.}
+\end{figure}
+
+\section{Angular Negative Control on Site B}
+Forcing the AERPAW angular extension into Site B is harmful: mean error rises from 30.57 to 59.63 m, P90 from 32.57 to 379.24 m, and Retention@50 falls from 96.5\% to 88.5\%. The paired angular-minus-distance mean increase is about 29.07 m (95\% interval 16.33--42.74 m). Therefore the final rule is geometry-conditioned rather than universally angular.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_siteb_angular_negative_control.pdf}
+\caption{Site-B negative control for the angular extension.}
+\end{figure}
+
+\section{Expanded Site-A Field Audit and Matched-Regularization Check}
+The expanded Site-A branch targets only Irancell eNB 134620. After the receiver-accuracy filter, exact-row deduplication, and target-view support rule, 1277 raw RSRP rows from three PCI407 carrier views are retained for propagation fitting. All valid rows remain in the final refinement. Sparse target-eNB sector identities are used only to construct a GT-free sector-identity basin; they are not forced to estimate separate $(P_{100},n)$ models.
+
+The final model shares one BTS coordinate and fits independent $(P_{100},n)$ for EARFCN 100, 1800, and 3048. Repeated rows in the same view-specific 10-m cell share one spatial mass, and receiver Accuracy contributes the common uncertainty weight. All estimators use the same sector basin, projected geometry gate, candidate grid, parameter bounds, and refinement. Candidate ranking is lexicographic boundary-hit count followed by the estimator's own objective.
+
+\begin{table}[t]
+\centering
+\caption{Expanded Site-A all-real-data localization.}
+\scriptsize
+\begin{tabular}{lr}
+\toprule
+Method & Error (m)\\
+\midrule
+\textbf{MR-LDF-$\ell_2$} & \textbf{39.22}\\
+L2 & 55.09\\
+Huber & 55.09\\
+Soft-$\ell_1$ & 55.09\\
+Cauchy & 55.09\\
+SMR & 55.09\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The method-independent Site-A negative-deviation pool contains 69 values from the documented coherent field block (median $-13$ dB, minimum $-19$ dB). Ten paired realizations are run at each of 10, 20, 30, and 40\% replay severity, giving 40 corrupted raw datasets per estimator.
+
+\begin{table}[H]
+\centering
+\caption{Expanded Site-A paired field-derived stress.}
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Method & Median & Mean & P90 & Ret@50\\
+ & (m) & (m) & (m) & (\%)\\
+\midrule
+\textbf{MR-LDF-$\ell_2$} & \textbf{29.53} & \textbf{32.14} & \textbf{45.61} & \textbf{95.0}\\
+Cauchy & 55.09 & 52.40 & 55.09 & 12.5\\
+Huber & 55.09 & 53.20 & 55.09 & 7.5\\
+L2 & 55.09 & 53.71 & 55.09 & 7.5\\
+SMR & 55.09 & 53.53 & 55.09 & 7.5\\
+Soft-$\ell_1$ & 55.09 & 53.86 & 55.09 & 5.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired stratified bootstraps give baseline-minus-MR mean-error gains of 21.57 m for L2, 21.06 m for Huber, 21.72 m for soft-$\ell_1$, 20.25 m for Cauchy, and 21.39 m for SMR. Their respective 95\% intervals are [18.39,24.80], [17.06,24.81], [17.79,25.33], [16.38,24.00], and [17.55,25.05] m. MR-LDF-$\ell_2$ has lower error in 40/40 paired trials versus L2, 38/40 versus Huber and soft-$\ell_1$, and 37/40 versus Cauchy and SMR.
+
+A stricter estimator-level fairness audit gives every conventional loss the same $\lambda=0.001$ quadratic prior around $(P_{100},n)=(-80,2)$ used by MR-LDF-$\ell_2$. The clean coordinates and 40-run summary are unchanged to the reported precision, and every paired bootstrap interval remains positive. Thus the observed Site-A gain is not explained by an unequal parameter ridge. A constrained 3GPP-like horizontal pattern is retained as a negative control because it worsens the MR clean error to 96.93 m and is excluded from the final method.
+
+\section{Site-A MR-LDF Necessity Audit}
+The Site-A sector-identity proposal is audited as a metadata-only geometry diagnostic because its full-data center happens to lie 16.37 m from the field reference. In 500 bootstrap resamples of the sector-identity observations, the post-hoc median error is 16.37 m, P90 is 31.90 m, and Retention@50 is 98.8\%. This strong geometry prior is nevertheless fragile to sparse-sector availability: leaving out the source file carrying sector 2 or the source file carrying sector 3 makes the sector-ID proposal ineligible. The proposal is therefore treated as side-information that defines a physical basin, not as an RSS estimator that MR-LDF is claimed to beat.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_sitea_sectorid_bootstrap.pdf}
+\caption{Site-A sector-ID-only bootstrap diagnostic. The metadata geometry can be accurate, but leave-one-source-out analysis shows dependence on sparse sector sources.}
+\end{figure}
+
+A deterministic actual-record inclusion experiment uses the 69 method-independent negative field deviations identified in the Site-A archive. Starting from the complementary set, 0, 25, 50, 75, and 100\% of those same rows are added back with their recorded RSRP values unchanged. The experiment therefore does not inject Gaussian noise, uniform noise, or replayed attenuation amplitudes.
+
+\begin{table}[H]
+\centering
+\caption{Actual Site-A real-NLOS record inclusion (post-hoc BTS error, m).}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+Estimator & 0\% & 25\% & 50\% & 75\% & 100\% \\
+\midrule
+\textbf{MR-LDF-$\ell_2$} & \textbf{38.93} & \textbf{35.16} & \textbf{35.13} & \textbf{34.98} & \textbf{34.90} \\
+L2 & 55.09 & 55.09 & 55.09 & 55.09 & 55.09 \\
+Huber & 55.09 & 55.09 & 55.09 & 55.09 & 55.09 \\
+Soft-$\ell_1$ & 55.09 & 55.09 & 55.09 & 55.09 & 55.09 \\
+Cauchy & 55.09 & 55.09 & 55.09 & 55.09 & 55.09 \\
+SMR & 55.09 & 55.09 & 55.09 & 55.09 & 55.09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_sitea_real_nlos_inclusion.pdf}
+\caption{Site-A inclusion stability using the original measured NLOS/negative-deviation rows without altering their RSRP values.}
+\end{figure}
+
+The fitted propagation parameters need not vary monotonically with the included NLOS fraction, and MR-LDF does not minimize every parameter change. Accordingly, the claim is coordinate robustness rather than universal propagation-parameter stability.
+
+\section{Site-A Boundary, Trust-Region, and Carrier Ablations}
+The identical 55.09-m outputs of L2, Huber, soft-$\ell_1$, Cauchy, and SMR in the frozen Site-A configuration are explained by trust-region saturation rather than duplicated loss functions. At $R_t=37.5$ m all five conventional estimators terminate at the same positive trust-box corner. Removing lexicographic boundary ranking does not change this coordinate, and lowering the diagnostic PLE bound from 1 to 0.5 changes fitted PLE values but not the coordinate. Thus neither the boundary-hit rule nor the PLE clipping alone explains the equality.
+
+\begin{table}[H]
+\centering
+\caption{Site-A trust-radius mechanism diagnostic.}
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Estimator & $R_t=37.5$ m & $R_t=75$ m & $R_t=125$ m \\
+\midrule
+\textbf{MR-LDF-$\ell_2$} & \textbf{38.60} & \textbf{37.76} & -- \\
+L2 & 55.09 & 91.54 & 169.22 \\
+Huber & 55.09 & 94.81 & 166.17 \\
+Soft-$\ell_1$ & 55.09 & 94.46 & 167.73 \\
+Cauchy & 55.09 & 93.94 & 167.84 \\
+SMR & 55.09 & 93.86 & 168.16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 75 m the conventional objectives separate numerically but remain trust-boundary solutions, while MR-LDF remains interior. At 125 m the conventional solutions move farther from the field reference. This demonstrates that the frozen 37.5-m box suppresses a remote preference of the conventional losses; it does not create the MR-LDF solution.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_sitea_trust_radius_diagnostic.pdf}
+\caption{Trust-radius diagnostic. The conventional losses move outward as the trust region is enlarged, while MR-LDF remains near the same interior coordinate.}
+\end{figure}
+
+Carrier ablation is retained as a negative control. Using view subsets 1+2 or 1+3, MR-LDF remains better than the conventional estimators, whereas on subset 2+3 it is worse. This result is important because it shows that the implementation does not mechanically force MR-LDF to win every view combination. Complete values are provided in \path{site_a_boundary_carrier_ablation/carrier_ablation_combined.csv}.
+
+\section{Prospective Site-D Frozen-Protocol Transfer Audit}
+Site D was collected on 19 August 2026 after the branch hierarchy and estimator constants in the released frozen protocol (version \texttt{2026-08-17-pre-untouched-site-freeze}) had been declared. The raw archive contains 707 LTE rows. A metadata-only dominant-eNB rule selects eNB 134903; 382 target-eNB rows survive the frozen $\mathrm{Accuracy}\le30$ m and physical-RSRP filters. Sector-cell support is 31, 16, and 1 independent 10-m cells for sector identities 1, 2, and 3. Two views satisfy the frozen eight-cell minimum: PCI146/EARFCN1800/LCID11 with 257 rows and 31 cells, and PCI283/EARFCN1800/LCID12 with 117 rows and 16 cells.
+
+The pre-GT decision log is preserved in \path{site_d_frozen_transfer/SITE_D_PRE_GT_AUDIT.json}. Regime I is ineligible because zero leave-one-source differential folds satisfy the frozen support rule. Regime II is ineligible because the sparse third sector fails the frozen tri-sector geometry gate. Regime III is therefore evaluated and is eligible under the projected-isotropy threshold. The resulting six estimator coordinates are written before GT evaluation. Their canonical CSV payload has SHA-256 digest
+\begin{center}
+\scriptsize\texttt{d6f25e6b313cb90f14725fba6d0c8dcfa274bb5f07f72b327c16fcdca9730e87}.
+\end{center}
+No Site-D GT coordinate enters branch selection, fitting, search, or estimator ranking.
+
+The acquisition operator confirms that the file recorded at the antenna was collected at the exact physical BTS location. For numerical evaluation, the ground-truth coordinate is the median of the receiver GPS fixes made while standing at that site (36.3123987, 59.5224971). We therefore treat the site identity as field-confirmed physical GT while retaining the limitation that the numeric coordinate is receiver-GNSS-derived rather than survey-grade.
+
+\begin{table}[H]
+\centering
+\caption{Prospective Site-D blind localization under the frozen Regime-III transfer.}
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Estimator & Error (m) & Isotropy & Boundary hits & PLEs \\
+\midrule
+\textbf{MR-LDF-$\ell_2$} & \textbf{20.23} & 0.3508 & 0 & 1.55, 1.77 \\
+Cauchy & 98.74 & 0.4115 & 0 & 2.02, 1.00 \\
+SMR & 99.22 & 0.4198 & 0 & 1.99, 1.00 \\
+L2 & 366.51 & 0.0313 & 0 & 3.79, 1.00 \\
+Huber & 419.94 & 0.0300 & 0 & 1.98, 5.13 \\
+Soft-$\ell_1$ & 419.94 & 0.0300 & 0 & 2.64, 4.57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The saved coordinates are then rescored, without refitting, over deterministic perturbation disks around the field-confirmed GT. At radius 20 m, MR-LDF is best at 289/289 tested positions and the smallest margin to the best conventional estimator is 54.29 m. At radius 30 m, MR-LDF is best at 433/433 positions and the minimum margin is 39.00 m. These tests are sensitivity analyses, not probabilistic models of GNSS error.
+
+A second diagnostic removes the entire antenna-location source file and reruns the same frozen Regime-III code. MR-LDF degrades to 62.75 m, while L2/Huber/soft-$\ell_1$ remain about 366--368 m and Cauchy/SMR about 416 m. This diagnostic is post-hoc and is not promoted to the primary prospective result. It demonstrates that near-tower receiver coverage improves absolute accuracy but does not explain the estimator ranking.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.88\columnwidth]{fig_siteD_blind_transfer.pdf}
+\caption{Site-D target-eNB receiver samples and blind estimator coordinates relative to the field-confirmed physical BTS location.}
+\end{figure}
+
+\section{Code and Result Map}
+The package includes the following reproducibility entry points:
+\begin{itemize}
+\item Primary rerun implementation: \path{code/run_seb_mrldf_primary200.py}; functions \texttt{fit\_mrldf}, \texttt{sector\_fit}, and \texttt{localize}.
+\item SEB support/geometry/refinement: \path{code/seb_dsl_v2.py}.
+\item Differential model and shared utilities: \path{code/ultra_v52.py}.
+\item Regenerated 200-run table: \path{results/mrldf_l2_primary200_all.csv}.
+\item Raw-row equal-information fairness: \path{code/16_raw200_architecture_controlled_fairness.py} and \path{results/raw200_architecture_controlled_all.csv}.
+\item Spatial-block mechanism: \path{code/17_spatial_block_failure_analysis.py} and \path{results/spatial_block_failure_trials.csv}.
+\item Grid/margin diagnostics: \path{code/18_grid_margin_sensitivity.py}, \path{code/18b_search_margin_fixed_phase.py}.
+\item Paired error/retention statistics: \path{code/19_paired_retention_statistics.py}.
+\item Sensitivity: \path{results/mrldf_lambda_prior_sensitivity_20condition.csv} and \path{results/mrldf_geometry_trust_sensitivity_clean.csv}.
+\item Reviewer audits: \path{reviewer_audits/gt_reference_perturbation_summary.csv}, \path{reviewer_audits/conclusion_stability_compact.csv}, \path{reviewer_audits/siteb_tie_mechanism_summary.csv}, and associated trial-level files.
+\item Natural-anomaly audit: \path{results/real_outlier_audit/}.
+\item Site-C joint field branch: \path{site_c_joint_real_env/code/run_joint_c_experiment.py}, \path{site_c_joint_real_env/code/run_confirmatory_realdev_worker.py}, and \path{site_c_joint_real_env/results/confirmatory_fullsearch_40_trials.csv}.
+\item Site-C frozen protocol and empirical pool: \path{site_c_joint_real_env/FROZEN_PROTOCOL.json} and \path{site_c_joint_real_env/results/real_environment_deviation_pool.csv}.
+\item Expanded Site-A branch: \path{site_a_final_real_outlier/code/}, including primary clean/stress and matched-regularization scripts.
+\item Site-A primary results: \path{site_a_final_real_outlier/results/primary/confirmatory_realdev40_trials.csv}, severity summaries, bootstrap table, and fitted parameters.
+\item Site-A strict fairness results: \path{site_a_final_real_outlier/results/strict_matched_regularization/}.
+\item Site-A source archives: \path{site_a_final_real_outlier/source_inputs/}.
+\item Site-A necessity audit: \path{site_a_necessity_audit/}, including 500 sector-ID bootstraps, leave-one-source-out, exact real-NLOS rows, and corrected inclusion code.
+\item Site-A boundary/carrier audit: \path{site_a_boundary_carrier_ablation/}, including trust-radius, PLE-bound, boundary-ranking, carrier-subset, and objective-ray diagnostics.
+\item Prospective Site-D transfer: \path{site_d_frozen_transfer/}, including the original \path{D.zip}, unpacked source workbooks, \path{SITE_D_PRE_GT_AUDIT.json}, frozen Regime-III code/protocol, blind coordinates and propagation parameters, \path{BLIND_COORDINATE_SHA256.txt}, field-GT evaluation, 20/30-m perturbation rescoring, and the no-antenna-file diagnostic.
+\end{itemize}
+
+\section{Claim Boundary}
+The evidence supports the following bounded statement: under the matched Site-B, Site-C, and expanded Site-A architectures evaluated here, MR-LDF-$\ell_2$ provides the strongest observed overall robustness in the stated outlier-contaminated regimes according to absolute BTS error, difficult-tail behavior, Retention@50, and paired bootstrap comparisons. The Site-A matched-regularization audit further shows that its estimator-level advantage is not explained by receiving a quadratic $(P_{100},n)$ prior unavailable to the conventional losses. Site D adds a prospective frozen-protocol new-site transfer: the branch is selected without GT, blind coordinates are hashed before evaluation, and MR-LDF gives 20.23 m against the field-confirmed physical BTS location versus 98.74--419.94 m for the five matched alternatives. This still does not establish universal dominance over all robust losses, all global optimizers, all NLOS distributions, or a population of unseen towers. Sites A--C informed method development to different degrees; AERPAW has different geometry; and Site D is one prospective field site rather than a multi-site external test cohort.
+
+\begin{thebibliography}{9}
+\bibitem{huleus} Y. Hu and G. Leus, ``Robust differential received signal strength-based localization,'' \emph{IEEE Trans. Signal Process.}, vol. 65, no. 12, pp. 3261--3276, 2017, doi: 10.1109/TSP.2017.2684741.
+\bibitem{yang} S. Yang, G. Wang, Y. Hu, and H. Chen, ``Robust differential received signal strength based localization with model parameter errors,'' \emph{IEEE Signal Process. Lett.}, vol. 25, no. 11, pp. 1740--1744, 2018.
+\bibitem{aerpaw} S. Singh, A. Gurses, O. Ozdemir, A. Ram, M. L. Sichitiu, I. Guvenc, M. Mushi, and R. Dutta, ``AERPAW: Aerial Android-based 4G measurements for semi-circle trajectories around a private base station,'' Dryad, Dataset, 2025, doi: 10.5061/dryad.gmsbcc30x.
+\end{thebibliography}
+\end{document}

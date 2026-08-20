@@ -1,0 +1,14 @@
+{
+  "name": "MR-LDF Necessity & Real-Outlier Breakdown Audit",
+  "sector_bootstrap": "500 stratified 10-m sector-cell bootstraps evaluated on a fixed GT-free 10-m lattice centered on frozen sector solution",
+  "real_NLOS": "actual measured records only; no added noise/no altered RSRP",
+  "inclusion_path": "fixed RNG seed nested 0/25/50/75/100% of method-independent real negative block",
+  "localization": "fixed sector basin continuation from each loss clean solution",
+  "matched_regularization": true,
+  "common_lambda": 0.001,
+  "common_prior": [
+    -80,
+    2
+  ],
+  "GT_used_in_execution": false
+}

@@ -1,0 +1,10 @@
+{
+  "reference_source": "median receiver coordinate in آنتن سایت d.xlsx; post-hoc only",
+  "latitude": 36.3123987,
+  "longitude": 59.5224971,
+  "antenna_file_rows": 32,
+  "antenna_file_accuracy_median_m": 26.680999755859375,
+  "antenna_file_accuracy_min_m": 14.414999961853027,
+  "antenna_file_accuracy_max_m": 27.22100067138672,
+  "survey_grade": false
+}

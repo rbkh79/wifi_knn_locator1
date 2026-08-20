@@ -1,0 +1,16 @@
+{
+  "site": "A",
+  "target_eNB": 134620,
+  "architecture": "GT-free sector-ID basin + Site-C-style own-objective estimator comparison",
+  "sector_basin_uses_RSRP": false,
+  "sector_basin_uses_GT": false,
+  "QSEC": [
+    -53.127450194209814,
+    -97.32855428010225
+  ],
+  "trust_radius_m": 37.5,
+  "ranking": "lexicographic boundary_hits then estimator own objective; exact same search for all",
+  "all_valid_target_RSRP_retained": true,
+  "spatial_balance": "10m cell mass + GPS Accuracy",
+  "GT_used_in_execution": false
+}

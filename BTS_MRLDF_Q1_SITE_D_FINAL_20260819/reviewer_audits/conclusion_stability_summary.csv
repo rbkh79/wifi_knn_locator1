@@ -1,0 +1,2 @@
+lambda_prior_all_9_configs_retention_same,lambda_prior_stress_mean_min,lambda_prior_stress_mean_max,lambda_prior_clean_min,lambda_prior_clean_max,fixed_phase_margin_stable,radius_selected_unique,grid_spacing_is_material
+True,34.67990240255299,36.70196848379611,10.879743402654102,10.879743402654102,True,[60],True

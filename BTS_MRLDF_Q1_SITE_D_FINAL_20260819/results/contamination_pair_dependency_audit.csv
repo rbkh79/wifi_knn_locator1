@@ -1,0 +1,3 @@
+view,pairs,unique_sector2_rows,unique_sector3_rows,max_reuse_sector2,max_reuse_sector3,mean_reuse_sector2,mean_reuse_sector3,pairs_with_reused_sector3
+pool,23,23,9,1,6,1.0,2.5555555555555554,20
+1800,16,16,5,1,6,1.0,3.2,15

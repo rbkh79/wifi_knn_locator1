@@ -1,0 +1,11 @@
+dataset,experiment,method,median_m,mean_m,p90_m,ret50_percent,rsrp_rmse_db,range_mae_m,notes
+SiteB,primary_200_synthetic_outliers,SEB+MR-LDF-l2,15.56,30.57,32.57,96.5,,,final proposed
+SiteB,primary_200_synthetic_outliers,MultiStart20-L2,104.40,153.36,374.75,21.5,,,strong baseline
+SiteB,primary_200_synthetic_outliers,MultiStart20-Huber,104.14,169.63,422.46,15.5,,,strong baseline
+SiteB,primary_200_synthetic_outliers,MultiStart20-SoftL1,103.00,169.26,427.88,17.0,,,strong baseline
+SiteB,primary_200_synthetic_outliers,MultiStart20-Cauchy,106.39,170.16,426.49,19.0,,,strong baseline
+SiteB,primary_200_synthetic_outliers,MultiStart20-SMR,102.30,158.82,386.24,17.0,,,strong baseline
+SiteB,previous_SEB_estimator,SEB+SMR,16.58,42.15,36.78,93.5,,,previous estimator
+SiteB,forced_angular_substitution,SEB+SA-MR-LDF-l2,,59.63,379.24,88.5,,,angular term harms geometry-eligible SiteB
+AERPAW,controlled_slice_stress,SA-MR-LDF-l2,,,,,3.476,101.02,angular sector-aware transfer
+AERPAW,controlled_slice_stress,MR-LDF-l2,,,,,3.973,114.10,non-angular transfer

@@ -1,0 +1,3 @@
+method,clean_rsrp_rmse_db,clean_range_mae_m,stress_rsrp_rmse_db,stress_range_mae_m,stress_p90_range_mae_m
+MR-LDF-l2,3.748,112.84,3.973,114.10,152.48
+SA-MR-LDF-l2,3.032,83.91,3.476,101.02,131.76

@@ -1,0 +1,2 @@
+variant,runs,median_error_m,mean_error_m,p90_error_m,retain50,median_runtime_s
+SEB + MR-LDF-L2,200,15.564190817095458,30.566589826528745,32.57482476655916,0.965,0.5701945725000144

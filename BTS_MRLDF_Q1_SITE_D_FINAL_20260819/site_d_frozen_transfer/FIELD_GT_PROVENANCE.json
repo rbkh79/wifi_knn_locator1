@@ -1,0 +1,13 @@
+{
+  "site": "D",
+  "physical_bts_location_status": "field-confirmed exact physical BTS location",
+  "confirmation_source": "field collector/user confirmation in project conversation on 2026-08-19",
+  "numeric_coordinate_source": "median receiver GPS coordinate in آنتن سایت d.xlsx recorded while standing at the physical BTS site",
+  "latitude": 36.3123987,
+  "longitude": 59.5224971,
+  "antenna_file_rows": 32,
+  "receiver_accuracy_median_m": 26.680999755859375,
+  "survey_grade_coordinate": false,
+  "GT_used_for_blind_selection_or_fit": false,
+  "blind_coordinate_hash": "d6f25e6b313cb90f14725fba6d0c8dcfa274bb5f07f72b327c16fcdca9730e87"
+}

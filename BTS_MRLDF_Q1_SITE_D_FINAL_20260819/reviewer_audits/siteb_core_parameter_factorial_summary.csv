@@ -1,0 +1,2 @@
+configs,min_mean_gain_vs_best_conventional_m,median_mean_gain_vs_best_conventional_m,max_mean_gain_vs_best_conventional_m,fraction_configs_positive_mean_gain,min_paired_win_rate,median_paired_win_rate,max_paired_win_rate
+27,138.7992866723092,192.25975642736486,291.408032529354,1.0,0.5,0.75,0.875

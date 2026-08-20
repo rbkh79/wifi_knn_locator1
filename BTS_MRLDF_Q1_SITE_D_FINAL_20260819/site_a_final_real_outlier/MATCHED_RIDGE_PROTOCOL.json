@@ -1,0 +1,13 @@
+{
+  "site": "A",
+  "target_eNB": 134620,
+  "architecture": "sector-ID basin + own loss objective + identical P100/n prior penalty on ALL estimators",
+  "common_lambda": 0.001,
+  "common_prior": [
+    -80,
+    2
+  ],
+  "trust_radius_m": 37.5,
+  "all_valid_target_RSRP_retained": true,
+  "GT_used_in_execution": false
+}

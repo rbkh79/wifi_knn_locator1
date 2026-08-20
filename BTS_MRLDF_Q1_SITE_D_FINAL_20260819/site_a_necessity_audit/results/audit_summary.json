@@ -1,0 +1,16 @@
+{
+  "sector_only_exact_posthoc_error_m": 16.37391709373752,
+  "sector_grid_reference_posthoc_error_m": 16.37391709373752,
+  "sector_bootstrap_n": 500,
+  "sector_bootstrap_shift_median_m": 10.0,
+  "sector_bootstrap_shift_p90_m": 22.360679774997898,
+  "sector_bootstrap_gt_error_median_m": 16.37391709373752,
+  "sector_bootstrap_gt_error_p90_m": 31.903540637747565,
+  "sector_bootstrap_retention50_pct": 98.8,
+  "sector_bootstrap_edge_hit_pct": 0.0,
+  "LOSO_ineligible_sources": 2,
+  "LOSO_total_sources": 10,
+  "real_NLOS_rows": 69,
+  "real_NLOS_median_dev_db": -13.0,
+  "real_NLOS_min_dev_db": -19.0
+}

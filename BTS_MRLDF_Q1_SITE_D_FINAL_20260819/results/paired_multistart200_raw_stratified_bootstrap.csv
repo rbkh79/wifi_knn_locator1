@@ -1,0 +1,2 @@
+metric,estimate,ci95_low,ci95_high,prob_positive,n_pairs,bootstrap_reps
+paired_mean_error_reduction_L2_minus_SEB_m,111.21022228984388,92.49377578450066,130.59442790752965,1.0,200,20000

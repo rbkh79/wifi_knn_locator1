@@ -1,0 +1,10 @@
+quantity,value,unit
+BTS_nominal_error,10.88,m
+BTS_x,357.582,m
+BTS_y,6.825,m
+sector2_P100,-73.042,dBm
+sector2_n,1.151,dimensionless
+sector3_P100,-64.887,dBm
+sector3_n,2.527,dimensionless
+raw_rows,738,count
+natural_atypical_retained,11,count

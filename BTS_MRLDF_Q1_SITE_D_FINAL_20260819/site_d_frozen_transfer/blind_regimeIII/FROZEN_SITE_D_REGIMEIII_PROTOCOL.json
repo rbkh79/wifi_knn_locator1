@@ -1,0 +1,57 @@
+{
+  "site": "D",
+  "selected_regime": "III_joint_multiview",
+  "selection_reason": "Regime I failed source-fold support; Regime II failed frozen three-sector geometry gate; Regime III evaluated next per frozen hierarchy",
+  "target_eNB": 134903,
+  "views": [
+    [
+      35,
+      134903,
+      146,
+      1800,
+      11
+    ],
+    [
+      35,
+      134903,
+      283,
+      1800,
+      12
+    ]
+  ],
+  "view_10m_cells": [
+    31,
+    16
+  ],
+  "n_rows": 374,
+  "accuracy_filter_m": 30,
+  "environment_labels": {
+    "building": "filename contains پشت ساختمان",
+    "alley": "filename contains کوچه",
+    "open": "all other eligible filenames"
+  },
+  "session_offset": "UTC hour>=10",
+  "gps_weight": "1/(1+(Accuracy/15)^2), normalized",
+  "projected_geometry": "isotropy lambda_min/trace >=0.03",
+  "search": "100m coarse top3 -> 25m around top3 -> 5m around top3 -> local NM",
+  "losses": [
+    "mrldf_l2",
+    "l2",
+    "huber",
+    "softl1",
+    "cauchy",
+    "smr"
+  ],
+  "MR_lambda": 0.001,
+  "env_ridge": 0.002,
+  "session_ridge": 0.01,
+  "P100_bounds": [
+    -240.0,
+    -30.0
+  ],
+  "n_bounds": [
+    1.0,
+    6.0
+  ],
+  "GT_used_in_execution": false
+}

@@ -1,0 +1,9 @@
+parameter_group,n_settings,tested_values,clean_error_range_m,stress_mean_range_m,retention_range_pct,interpretation
+lambda_MR,3,0.0005;0.001;0.002,10.88-10.88,36.70-36.70,95.0-95.0,stable on fixed 20-condition panel
+prior_P100,3,-85.0;-80.0;-75.0,10.88-10.88,34.68-36.70,95.0-95.0,stable on fixed 20-condition panel
+prior_n,3,1.5;2.0;2.5,10.88-10.88,36.70-36.70,95.0-95.0,stable on fixed 20-condition panel
+geometry_gamma,3,0.01;0.03;0.1,10.88-10.88,not rerun in original one-factor audit,-,clean solution stable
+trust_radius_m,3,25.0;37.5;50.0,10.87-10.96,not rerun in original one-factor audit,-,clean solution stable
+search_margin_fixed_phase,3,25;50;75,10.88-10.88,36.70-36.70,95.0-95.0,stable after lattice-phase fix
+min_train_per_parameter_threshold,5,4;5;6;8;10,selected radius always 60 m,-,-,support-rule decision stable
+grid_spacing,3,50.0;75.0;100.0,10.33-55.60,36.70-73.35,35.0-95.0,material discretization constant; not claimed insensitive

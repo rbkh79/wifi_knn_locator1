@@ -1,0 +1,2 @@
+variant,scientific_method,x_m,y_m,gt_error_m,runtime_s,coarse_grid_index,coarse_boundary_hits,coarse_medae_sum,sector2_n,sector3_n
+SEB + MR-LDF-L2,MR-LDF-L2,357.5816348310267,6.825020253603354,10.879743402654102,0.23959687200022017,52,0,6.240312557512063,1.1544932296076416,2.48337680052963

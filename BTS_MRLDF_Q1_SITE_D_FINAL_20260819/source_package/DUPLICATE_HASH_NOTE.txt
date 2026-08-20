@@ -1,0 +1,11 @@
+dataset(9).zip and dataset(10).zip were SHA-256 identical:
+f9be22925b7bd9b1b5feb56a5a67fb8af2ed3c159c8d59794bc87d808e0a5d1a
+Only dataset(10).zip is included here as local_dataset_siteA_latest.zip.
+
+Median_Regularized_Gaussian_Fitting_JAMC copies (6) and (7) were SHA-256 identical:
+9f3e7915b5cdfbac4708dd69c129890b203066a5e074334e799e2a4ffd30448d
+Only one copy is included.
+
+BTS_Q1_OUTLIER_FOCUSED_FINAL_REVIEW93_COMPLETE copies (1) and (2) were SHA-256 identical:
+0c1948fc492e907a376f1775b6fa28c2437cb7f7cce4e17db881f317d9ffc75a
+Only one copy was extracted into 01_FINAL_PROJECT_BASE/.

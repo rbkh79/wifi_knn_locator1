@@ -1,0 +1,11 @@
+audit,baseline,conditions,mr_lower_mean_error,mean_error_ties,mr_higher_retention,retention_ties
+direct_multistart_raw200,MultiStart20-Cauchy,20,19,0,20,0
+direct_multistart_raw200,MultiStart20-Huber,20,19,0,20,0
+direct_multistart_raw200,MultiStart20-L2,20,18,0,20,0
+direct_multistart_raw200,MultiStart20-SMR,20,19,0,20,0
+direct_multistart_raw200,MultiStart20-SoftL1,20,19,0,20,0
+equal_information_SEB_raw200,cauchy,20,3,17,3,17
+equal_information_SEB_raw200,huber,20,3,17,3,17
+equal_information_SEB_raw200,l2,20,3,17,3,17
+equal_information_SEB_raw200,smr,20,3,17,3,17
+equal_information_SEB_raw200,softl1,20,3,17,3,17

@@ -1,0 +1,87 @@
+{
+  "site": "D",
+  "validation_mode": "frozen-protocol new-site transfer; GT excluded from execution",
+  "target_selection_rule": "dominant MNC35 eNB after frozen validity filter",
+  "target_eNB": 134903,
+  "branch_hierarchy": [
+    "I_differential",
+    "II_sector_identity",
+    "III_joint_multiview",
+    "ineligible"
+  ],
+  "regime_I_valid_source_folds": 0,
+  "regime_I_min_folds": 4,
+  "selected_regime": "ineligible",
+  "accuracy_filter_m": 30,
+  "valid_RSRP_range_dBm": [
+    -150,
+    -20
+  ],
+  "sector_id_rule": "LocalCellID modulo 10, restricted to {1,2,3}",
+  "sector_support_10m_cells": {
+    "1": 31,
+    "2": 16,
+    "3": 1
+  },
+  "source_sector_support_rows": {
+    "\u0622\u0646\u062a\u0646 \u0633\u0627\u06cc\u062a d.xlsx": {
+      "1": 22
+    },
+    "\u067e\u0698\u0648\u0647\u0634\u06af\u0627\u0647 \u0647\u0648\u0627 \u062e\u0648\u0631\u0634\u06cc\u062f \u0633\u0627\u06cc\u062a d.xlsx": {
+      "1": 39,
+      "2": 120
+    },
+    "\u067e\u06cc\u0627\u062f\u0647 \u0631\u0648 \u0633\u0627\u06cc\u062a d.xlsx": {
+      "1": 73,
+      "3": 4
+    },
+    "\u06a9\u0648\u0686\u0647 \u067e\u0634\u062a \u0633\u0627\u06cc\u062a d.xlsx": {
+      "1": 124
+    }
+  },
+  "eligible_view_min_cells": 8,
+  "supported_views": [
+    [
+      35.0,
+      134903.0,
+      146.0,
+      1800.0,
+      11.0
+    ],
+    [
+      35.0,
+      134903.0,
+      283.0,
+      1800.0,
+      12.0
+    ]
+  ],
+  "supported_view_cells": [
+    31,
+    16
+  ],
+  "raw_target_rows_after_filter": 382,
+  "rss_fit_rows": 374,
+  "proposal_cells": 47,
+  "sector_basin": {
+    "x_m": -14.894860428461985,
+    "y_m": -119.1781844722911,
+    "score": 0.7975067051243522,
+    "gate_ok": false,
+    "dominant_concentration": 0.9050927859532206,
+    "min_sector_sep_deg": 0.7649236255284109
+  },
+  "MR_lambda": 0.001,
+  "P100_bounds": [
+    -240.0,
+    -30.0
+  ],
+  "n_bounds": [
+    1.0,
+    6.0
+  ],
+  "projected_isotropy_gamma": 0.03,
+  "trust_radius_m": 37.5,
+  "spatial_balance": "per-view 10m-cell mass + GPS Accuracy weight",
+  "GT_used_in_execution": false
+}

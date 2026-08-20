@@ -1,0 +1,4 @@
+kind,severity,n_union_disagreements
+spatial_nlos,0.2,2
+spatial_nlos,0.3,2
+spatial_nlos,0.4,4

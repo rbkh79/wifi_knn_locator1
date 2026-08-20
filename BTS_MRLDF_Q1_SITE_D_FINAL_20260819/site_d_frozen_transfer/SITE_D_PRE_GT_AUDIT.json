@@ -1,0 +1,40 @@
+{
+  "site": "D",
+  "collection_date": "2026-08-19",
+  "frozen_protocol_version": "2026-08-17-pre-untouched-site-freeze",
+  "total_raw_rows": 707,
+  "operator_counts": {
+    "MNC35": 529,
+    "MNC11": 178
+  },
+  "dominant_target_eNB": 134903,
+  "target_raw_rows": 529,
+  "target_rows_after_accuracy30_physical_rsrp_filter": 382,
+  "sector_10m_cell_support": {
+    "1": 31,
+    "2": 16,
+    "3": 1
+  },
+  "supported_propagation_views": [
+    {
+      "PCI": 146,
+      "EARFCN": 1800,
+      "LocalCellID": 11,
+      "rows": 257,
+      "cells_10m": 31
+    },
+    {
+      "PCI": 283,
+      "EARFCN": 1800,
+      "LocalCellID": 12,
+      "rows": 117,
+      "cells_10m": 16
+    }
+  ],
+  "regime_I": "ineligible: 0 valid leave-one-source differential folds; frozen minimum is 4",
+  "regime_II": "ineligible: frozen tri-sector geometry gate fails; sparse third sector gives min separation <60 deg",
+  "regime_III": "eligible: two independently supported views and projected-isotropy candidates >=0.03",
+  "selected_regime": "III_joint_multiview",
+  "GT_used_for_selection_or_fit": false,
+  "blind_coordinate_hash": "d6f25e6b313cb90f14725fba6d0c8dcfa274bb5f07f72b327c16fcdca9730e87"
+}

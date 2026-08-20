@@ -1,0 +1,10 @@
+{
+  "ground_truth_status": "field-confirmed exact physical BTS location",
+  "numeric_coordinate_source": "median receiver GPS fixes in آنتن سایت d.xlsx at physical BTS site",
+  "latitude": 36.3123987,
+  "longitude": 59.5224971,
+  "antenna_file_rows": 32,
+  "antenna_file_accuracy_median_m": 26.680999755859375,
+  "survey_grade_coordinate": false,
+  "used_only_after_blind_coordinate_hash": true
+}

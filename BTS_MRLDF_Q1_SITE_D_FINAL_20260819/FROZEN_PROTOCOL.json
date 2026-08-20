@@ -1,0 +1,36 @@
+{
+  "version": "2026-08-17-pre-untouched-site-freeze",
+  "primary_method": "SEB-DSL + MR-LDF-l2",
+  "mrldf": {
+    "lambda": 0.001,
+    "theta_prior": {"P100_dBm": -80.0, "n": 2.0},
+    "P100_bounds_dBm": [-240.0, -30.0],
+    "n_bounds": [1.0, 6.0],
+    "median_even_rule": "lower_empirical_median",
+    "optimizer": "Powell",
+    "starts": ["prior", "clipped_LS", "[median(RSRP),2]", "[-70,3]"],
+    "maxiter": 100,
+    "xtol": 1e-5,
+    "ftol": 1e-7,
+    "boundary_tolerance": 1e-4
+  },
+  "seb": {
+    "pair_radius_candidates_m": [30,45,60,75,90,120],
+    "min_folds": 4,
+    "min_train_pairs_per_parameter": 5.0,
+    "min_test_pairs": 20,
+    "geometry_gamma": 0.03,
+    "grid_spacing_m": 75.0,
+    "search_margin_m": 50.0,
+    "grid_phase_anchor_margin_m": 50.0,
+    "trust_radius_m": 37.5,
+    "refinement": {"optimizer":"Nelder-Mead","maxiter":70,"maxfev":120,"xatol_m":0.25,"fatol":1e-5}
+  },
+  "differential_model": {"harmonic_order_K": 2, "harmonic_ridge_lambda": 0.3, "smr_alpha": 0.25},
+  "validation_firewall": [
+    "compute eligibility before GT access",
+    "save coordinate and audit outputs before GT access",
+    "hash result file before opening untouched-site GT",
+    "do not retune after seeing untouched-site GT"
+  ]
+}

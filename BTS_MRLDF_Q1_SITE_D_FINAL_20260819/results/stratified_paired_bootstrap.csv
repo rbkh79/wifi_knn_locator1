@@ -1,0 +1,12 @@
+mode,baseline,comparison,observed_mean_gain_m,ci95_low_m,ci95_high_m,median_smr_better_if_positive
+full_arch,l2,baseline_minus_median_smr_mean_error,3.0938398456487417,-3.7126078147784907,9.937366997137085,True
+full_arch,huber,baseline_minus_median_smr_mean_error,-3.075300100118187,-8.025443853156174,1.8379959086778233,True
+full_arch,softl1,baseline_minus_median_smr_mean_error,-3.7126078147784907,-8.672021440581753,0.646577587425581,True
+full_arch,cauchy,baseline_minus_median_smr_mean_error,-3.084569972883464,-8.03471372592145,1.274615429320607,True
+full_arch,smr,baseline_minus_median_smr_mean_error,-4.97795337133382,-9.355678519068446,-0.6094980963644709,True
+sector_arch,l2,baseline_minus_median_smr_mean_error,-0.5909583508339156,-3.1123795911792977,1.9304628895114657,True
+sector_arch,huber,baseline_minus_median_smr_mean_error,-0.5909583508339157,-2.4843417492842716,1.30242504761644,True
+sector_arch,softl1,baseline_minus_median_smr_mean_error,-1.8470340346239675,-4.340645656673517,0.018539745530555176,True
+sector_arch,cauchy,baseline_minus_median_smr_mean_error,-0.5909583508339157,-1.847034034623968,0.04634936382638794,True
+sector_arch,smr,baseline_minus_median_smr_mean_error,-1.8470340346239675,-4.322337657962094,0.027809618295832762,True
+component,full_original,full_minus_median_propagation_mean_error,3.6569885781868243,-9.420567628425388,16.76235440309487,True

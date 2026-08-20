@@ -1,0 +1,15 @@
+{
+  "QSEC": [
+    -53.127450194209814,
+    -97.32855428010225
+  ],
+  "sector_only_posthoc_error_m": 16.37391709373752,
+  "matched_regularization": {
+    "lambda": 0.001,
+    "prior": [
+      -80,
+      2
+    ]
+  },
+  "notes": "Diagnostic only; GT used only after localization for error. Sector-ID basin unchanged across all conditions."
+}

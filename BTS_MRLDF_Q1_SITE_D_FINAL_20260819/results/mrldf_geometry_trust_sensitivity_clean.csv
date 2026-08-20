@@ -1,0 +1,7 @@
+group,setting,gamma,trust_radius_m,clean_error_m,admissible_candidates,pair_radius_m
+geometry_gamma,0.01,0.01,37.5,10.879743402654102,5,60.0
+geometry_gamma,0.03,0.03,37.5,10.879743402654102,3,60.0
+geometry_gamma,0.10,0.1,37.5,10.879743402654102,3,60.0
+trust_radius_m,25,0.03,25.0,10.869420830141287,3,60.0
+trust_radius_m,37.5,0.03,37.5,10.879743402654102,3,60.0
+trust_radius_m,50,0.03,50.0,10.955193855547979,3,60.0

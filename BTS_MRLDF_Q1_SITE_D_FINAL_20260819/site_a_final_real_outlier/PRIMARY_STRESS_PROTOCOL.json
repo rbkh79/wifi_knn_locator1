@@ -1,0 +1,17 @@
+{
+  "stress_source": "documented Site-A coherent negative field block",
+  "pool_n": 69,
+  "median_dev_db": -13.0,
+  "min_dev_db": -19.0,
+  "severities": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "reps": 10,
+  "paired": true,
+  "raw_row_corruption_before_cell_aggregation": true,
+  "sector_basin_fixed_before_stress": true,
+  "GT_used_in_execution": false
+}

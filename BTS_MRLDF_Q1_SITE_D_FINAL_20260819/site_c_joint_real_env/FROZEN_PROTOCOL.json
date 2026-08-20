@@ -1,0 +1,64 @@
+{
+  "model": "joint_multi_view_x_y_P100_n_with_env_period_offsets",
+  "views": [
+    [
+      11,
+      521400,
+      18,
+      3102,
+      51
+    ],
+    [
+      11,
+      521400,
+      18,
+      3300,
+      1
+    ],
+    [
+      35,
+      134472,
+      353,
+      100,
+      71
+    ],
+    [
+      35,
+      134472,
+      353,
+      3048,
+      61
+    ]
+  ],
+  "n_rows": 283,
+  "accuracy_filter_m": 30,
+  "environment_labels": {
+    "building": "filename contains پشت ساختمان",
+    "alley": "filename contains کوچه",
+    "open": "all other eligible filenames"
+  },
+  "session_offset": "binary timestamp period: UTC hour>=10",
+  "gps_weight": "1/(1+(Accuracy/15)^2), normalized",
+  "projected_geometry": "position Jacobian projected orthogonally to nuisance design; isotropy lambda_min/trace >=0.03",
+  "search": "100m coarse top3 -> 25m around top3 -> 5m around top3 -> local NM",
+  "losses": [
+    "mrldf_l2",
+    "l2",
+    "huber",
+    "softl1",
+    "cauchy",
+    "smr"
+  ],
+  "MR_lambda": 0.001,
+  "env_ridge": 0.002,
+  "session_ridge": 0.01,
+  "P100_bounds": [
+    -240.0,
+    -30.0
+  ],
+  "n_bounds": [
+    1.0,
+    6.0
+  ],
+  "GT_used_in_fit": false
+}

@@ -1,0 +1,2 @@
+config,grid_step_m,search_margin_m,clean_error_m,n_grid,n_admissible,stress_trials,mean_error_m,median_error_m,p90_error_m,retain50
+step75_margin50,75.0,50.0,10.879743402654102,81,3,20,36.70196848379611,11.360862262832391,33.54791629449515,0.95
